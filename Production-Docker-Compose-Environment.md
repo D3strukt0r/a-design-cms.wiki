@@ -11,7 +11,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "--password=${DB_PASSWORD}"]
+      test: ["CMD", "mysqladmin", "ping", "--password=${DB_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 3
@@ -21,7 +21,9 @@ services:
     volumes:
       - ./database:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: ${DB_DATABASE}
 
   phpmyadmin:
@@ -111,6 +113,7 @@ This setup also requires a `craftcms-license.key` in the same directory. This ha
 
 Another file which is required is `.env`. There are critical information saved.
 ```shell
+DB_ROOT_PASSWORD=
 DB_USER=
 DB_PASSWORD=
 DB_DATABASE=
