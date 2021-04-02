@@ -77,8 +77,6 @@ services:
 
   web:
     image: d3strukt0r/a-design-cms-nginx
-    healthcheck:
-      test: ["NONE"]
     restart: always
     depends_on:
       - php
